@@ -1,4 +1,4 @@
-﻿package ca.hautlesbas.model;
+package ca.hautlesbas.model;
 
 public class Chaussette {
 

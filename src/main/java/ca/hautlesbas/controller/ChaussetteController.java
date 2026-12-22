@@ -1,4 +1,4 @@
-﻿package ca.hautlesbas.controller;
+package ca.hautlesbas.controller;
 
 import ca.hautlesbas.model.Chaussette;
 import ca.hautlesbas.service.ChaussetteService;

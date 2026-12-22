@@ -1,4 +1,4 @@
-﻿package ca.hautlesbas.database;
+package ca.hautlesbas.database;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;

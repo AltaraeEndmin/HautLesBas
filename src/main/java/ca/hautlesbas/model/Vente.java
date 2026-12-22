@@ -1,4 +1,4 @@
-﻿package ca.hautlesbas.model;
+package ca.hautlesbas.model;
 
 import java.time.LocalDate;
 import java.util.Set;

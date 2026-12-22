@@ -1,9 +1,12 @@
-﻿package ca.hautlesbas.controller;
+
+package ca.hautlesbas.controller;
 
 import ca.hautlesbas.model.Vente;
 import ca.hautlesbas.service.VenteService;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
@@ -20,10 +23,14 @@ import java.util.Set;
 public class VenteController implements HttpHandler {
 
     private final VenteService service;
-    private final ObjectMapper mapper = new ObjectMapper();
+    private final ObjectMapper mapper;
 
     public VenteController(VenteService service) {
         this.service = service;
+
+        this.mapper = new ObjectMapper();
+        this.mapper.registerModule(new JavaTimeModule());
+        this.mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 
     public static class IdRequest {
@@ -74,6 +81,11 @@ public class VenteController implements HttpHandler {
 
                     if (params.containsKey("from") || params.containsKey("to")) {
 
+                        if (params.get("from") == null || params.get("to") == null) {
+                            throw new IllegalArgumentException(
+                                    "Both from and to dates are required");
+                        }
+
                         LocalDate from = LocalDate.parse(params.get("from"));
                         LocalDate to = LocalDate.parse(params.get("to"));
 
@@ -105,6 +117,10 @@ public class VenteController implements HttpHandler {
                     ChaussettesRequest request = mapper.readValue(
                             exchange.getRequestBody(),
                             ChaussettesRequest.class);
+
+                    if (request == null) {
+                        throw new IllegalArgumentException("Invalid request");
+                    }
 
                     Set<Integer> ids = convertirIds(request.chaussettes);
 

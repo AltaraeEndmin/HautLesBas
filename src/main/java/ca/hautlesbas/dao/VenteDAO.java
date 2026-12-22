@@ -1,4 +1,4 @@
-﻿package ca.hautlesbas.dao;
+package ca.hautlesbas.dao;
 
 import ca.hautlesbas.model.Chaussette;
 import ca.hautlesbas.model.Vente;

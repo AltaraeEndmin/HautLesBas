@@ -1,4 +1,4 @@
-﻿package ca.hautlesbas.dao;
+package ca.hautlesbas.dao;
 
 import ca.hautlesbas.model.Chaussette;
 
@@ -20,7 +20,7 @@ public class ChaussetteDAO {
         String sql = """
             INSERT INTO chaussette (taille, couleur, tissu, prix)
             VALUES (?, ?, ?, ?)
-        """;
+            """;
 
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(

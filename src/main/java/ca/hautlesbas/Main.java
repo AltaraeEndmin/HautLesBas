@@ -1,4 +1,4 @@
-﻿package ca.hautlesbas;
+package ca.hautlesbas;
 
 import ca.hautlesbas.database.Database;
 import ca.hautlesbas.dao.ChaussetteDAO;
