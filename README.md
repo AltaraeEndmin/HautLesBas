@@ -202,11 +202,3 @@ http://localhost:8000/ventes
 **Réponse attendue :** `404 Not Found`
 
 Une erreur est retournée puisque la chaussette avec l'identifiant `9999` n'existe pas.
-
-## Notes importantes
-
-- Les identifiants des chaussettes et des ventes sont générés automatiquement par la base de données.
-- Une chaussette vendue ne peut pas être vendue une deuxième fois tant qu'elle n'est pas retournée à l'inventaire.
-- Les ventes peuvent être consultées avec `GET /ventes`.
-- Les chaussettes disponibles peuvent être consultées avec `GET /chaussettes`.
-- Les données sont conservées dans le dossier `data` du projet.
